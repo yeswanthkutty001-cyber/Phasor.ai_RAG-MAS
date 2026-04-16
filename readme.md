@@ -272,7 +272,7 @@ Once all Python processes are running:
 
 ![Faults](Images/Faults.png)
 
-![Faults2](Images/Faults2.png)
+![Faults2](Images/Fault2.png)
 
 ![Fault_Engaged](Images/Fault_Engaged.png)
 
