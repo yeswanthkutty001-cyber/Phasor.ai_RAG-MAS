@@ -1,0 +1,36 @@
+Loss(Real) = Generation(Real) - Load(Real)
+Loss(Reactive) = {Generation(Reactive) + Capacitor} - {Load(Reactive) + Reactor}
+
+Circuit: -ve, Gaining
+	 +ve, Excess		
+
+Losses: -ve, Production
+	+ve, Absorption
+
+Notes:
+
+No Reactor: -4.000 kW, 144.245 kVar
+
+New Reactor.R1 bus1=Bus2 bus2=Bus5 phases=3 kV=230 kvar=30 conn=wye R=0.5 X=5: -106058.000 kW, -10281.918 kVar
+
+New Reactor.R1 bus1=Bus2 bus2=Bus5 phases=3 kV=230 kvar=30 conn=wye R=0.5 X=5000: -250.000 kW, -8558.639 kVar
+
+New Reactor.R1 bus1=Bus2 bus2=Bus5 phases=3 kV=230 kvar=30 conn=wye R=5000 X=5: -9566.000 kW, 421.405 kVar
+
+New Reactor.R1 bus1=Bus2 bus2=Bus5 phases=3 kV=230 kvar=30 conn=wye R=5000 X=5000: -4683.000 kW, -4077.680 kVar 
+
+New Reactor.R1 bus1=Bus2 bus2=Bus5 phases=3 kV=230 kvar=300 conn=wye R=5 X=0.5: -108945.000 kW, -7548.457 kVar 
+
+Increase X of reactor to increase real and reactive power consumption
+
+Increase R of reactor to decrease reactive power consumption
+
+If we use reactor, the reactive power required will increase in the circuit, but power required will also increase 
+
+Control reactive power using Reactor(increase) and Capacitor(decrease)
+
+Add heavy reactive load to induce reactive power imbalance
+
+Add heavy real power load to induce under voltage condition
+
+To improve voltage, try increasing generating voltage/add capacitor/tap changer transformer

@@ -1,0 +1,20 @@
+To-Do List:
+	1. Add Protective Equipment
+		a. Switch
+		b. Voltage Regulator
+		c. Series Reactor
+		d. Capacitor Bank
+		e. Storage
+		f. Induction Machines
+	2. Add Functions to Trigger them via Node Agents(What should happen, What should be Done)
+		a. Under-Voltage(Add Heavy Real load, Add Capacitor/Reduce Load(Reactor))
+		b. Over-Voltage(Remove Heavy Real Load, Use Voltage Regulator Tap Number)
+		c. Under-Frequency(Set frequency to 47Hz, Set back to 50Hz)
+		d. Over-Frequency(Set frequency to 53, Set back to 50Hz)
+		e. Reactive Power Unstable(Add Heavy Reactive Load, Add Capacitor)
+		f. Under-Load(Remove Heavy Loads, Load-shedding/Increase Generation)
+		g. Over-Load(Add Heavy Load, Load-shedding/Increase Generation)
+		h. Load-Shedding(Add Heavy Loads, Remove Heavy Loads)
+		i. Restoration
+	3. Visualization
+

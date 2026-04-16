@@ -1,0 +1,37 @@
+KT-2 Session:
+
+
+2hrs:
+- Q&A, Docs
+
+
+
+Server -    [Value, Fault] - 8765		Client
+(Simulation.py)				(S-ZMA, RPA)
+
+Server - [Resolve, UI, LSA, LMA] - 8766 Client
+(Simulation.py)    		(resolver.py)
+
+
+Creation of Master Agent & Node Agents -> DAG Creation -> Node Agents Encryption -> Value from Database 
+
+
+Node1(Timestamp(12.41.08), Encrypt(Symm), Hmac, JADE)(Communication) -> (Acknowlegement)Node2(Validate Hmac, Decrypt(Symm), UPdate Timestamp(12.41.11), Encrypt(Symm), Hmac, JADE)(Communication) -> (Acknowlegement)MasterAgent(Validate Hmac, Decrypt(Symm), Visualization)
+
+Message=[Data, Sender, Receiver, Timestamp, Sequence_no]
+
+
+NodeA(sq-5)         NodeB(sq-3)
+1		1
+2		2
+3		3
+3		
+
+Communication: communication_logs, Duplicate data(Discard), Sequence_logs, Missing Data(Retransmission)
+Acknowlegment: communication_logs, Duplicate data(Discard), Sequence_logs, Missing Data(Retransmission)
+Sequence_Number: sequnece_logs
+
+
+
+
+

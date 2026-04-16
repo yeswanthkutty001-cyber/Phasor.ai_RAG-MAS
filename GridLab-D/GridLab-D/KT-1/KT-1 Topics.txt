@@ -1,0 +1,13 @@
+KT-1:
+
+OpenDSS i9 Simulation || Communication
+Cassandra Database, Tables, Parameters, Value sent to NodeAgent via WebSocket
+Broadcast(Public Key) - Symmetric_Hmac_Keys - Value Communication - Acknowledgement
+Communication, Acknowledgement Table - Duplicate, Sequence Check - Reprocess
+Visualization - Line & Stability Faults Trigger & Resolve 
+Extras: Data Handling Issues, Redundancy(HSR, PRP)
+Coordinates - Delaunay Triangulation - Gabriel Graph - Directions, Connectivity - Neighbours
+
+
+
+

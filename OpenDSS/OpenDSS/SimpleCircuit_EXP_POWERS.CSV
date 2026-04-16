@@ -1,0 +1,4 @@
+Element, Terminal, P(kW), Q(kvar),  P_Normal, Q_Normal, P_Emergency, Q_Emergency
+"Transformer.STEPDOWN"  ,   1,       501.2,       205.9,         0.0,         0.0,         0.0,         0.0
+"Transformer.STEPDOWN"  ,   2,      -500.0,      -200.0
+"Load.MYLOAD"           ,   1,       500.0,       200.0

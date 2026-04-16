@@ -1,0 +1,22 @@
+Clear
+New Circuit.ieee13nodeckt
+
+
+Redirect Vsource.dss
+Redirect LineCode.dss
+Redirect LoadShape.dss
+Redirect GrowthShape.dss
+Redirect TCC_Curve.dss
+Redirect Spectrum.dss
+Redirect Line.dss
+Redirect Load.dss
+Redirect Transformer.dss
+Redirect RegControl.dss
+Buscoords BusCoords.dss
+GIScoords GISCoords.dss
+Redirect zone_2\Branches.dss
+Redirect zone_2\Loads.dss
+Redirect zone_2\Capacitors.dss
+Redirect EnergyMeter.dss
+MakeBusList
+Redirect BusVoltageBases.dss  ! set voltage bases

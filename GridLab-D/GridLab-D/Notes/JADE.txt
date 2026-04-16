@@ -1,0 +1,35 @@
+https://github.com/FNCS/FNCS-Tutorial
+https://gridappsd.readthedocs.io/en/latest/api_docs/index.html
+https://www.gridlabd.org/projects.stm
+https://sourceforge.net/p/gridlab-d/discussion/842562/thread/e6ec795dea/
+https://gridlab-d.shoutwiki.com/wiki/GridLAB-D_Wiki:GridLAB-D_Tutorial_Chapter_9_-_Interfacing_with_External_Software
+https://www.scribd.com/document/668616112/Smart-Grid-Co-simulation
+https://www.nist.gov/system/files/documents/2017/04/28/PNNL-Simulation-Jason-Fuller.pdf
+
+https://nrel.github.io/jade/index.html
+https://github.com/adrixo/multi-agent-virtual-bike-sharing-system
+
+subDF - to control messaging in sub-groups
+
+in DAG, if a node is receiving, a mutated data, it is this mutated data that it is going to forward it to its child(CRC, validation before forwarding, redundant pathways)
+how is cyclic check algorithm going to work, (on what algorithm)how the new node will be handed to another node if cyclic(DFS, periodic checks)
+if cyclic, how is the algorithm going to handle that, which node will rectify it, who's link is broken to break the cycle(periodically, every node will re-define its child nodes, based on latency, closeness and neighbours. a new node or if no connection node temporarily joins to the closest node without populating it, later as the DAG re-designs, it will get corrected, each node can accommodate only 2 child nodes, this process applies the same for parent nodes leaving as well, the child nodes will temperorly attach to left-parent's parent, but soon due to re-design, the corrects, when joining or leaving happens, the participating nodes call for re-design than wait for next periodic re-design)
+how is every node can distribute its message(what about leaf nodes, how do they transfer message, if they have no child nodes)(using parent nodes for data redundancy, parents use their child nodes for redundancy)  
+
+each node will be assigned to particular zone or zones based on the distance of the neighbouring nodes, eg. node 1 joining, node 2 and node 3 at 10 and 50km, then node 1 is assigned to zone of node 1, if d1==d2, then node 1 is assigned to both node(overlapping) 
+
+priority based child nodes will be connected to parent node, to form a loop
+
+maintain immediate memory, for duplicate checking
+
+gridlabd
+vs code
+wine
+notepad++
+cassanddra
+jade
+
+
+
+
+

@@ -1,0 +1,8 @@
+learn fault analysis
+helics, co-simulation
+learn, how do they do fault analysis in other software(what is their response)
+look for free software
+c++ code of event gen - gridlabd is only used for evaluating distribution effects of faults, simple fault analysis
+try simple line circuits with new gridlabd
+manual induce of faults, ask chatgpt
+more sources, repositories 

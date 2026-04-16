@@ -1,0 +1,19 @@
+PROJECT I: Selective Tripping
+	1. Gridlab-D: Loadshapes/Schedules, Climate, Generator, Fault Generation, Renewable Sources(Solar, Wind, Battery, Inverter), Types of Load, Protective 		      Devices(Sectionalizers, Relay, Reclosers, Capacitors, Regulators, ZIPLoads), Backward Trip Control
+	2. Integration of Agents: Redundancy, Time Synchronization, Data Drift, Memory Overflow
+	3. Practical Implementation: BOM, Configuration Files, IEEE 118.377 Protocol, Goose Protocol
+	4. Open-Circuit Fault
+	5. HMI
+	6. Testing & Simulation
+
+PROJECT II:
+	Input: Project I
+	1. LMA: Reactive Power Control
+	2. Testing & Simulation
+
+	
+
+
+
+
+

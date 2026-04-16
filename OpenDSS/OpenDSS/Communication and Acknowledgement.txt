@@ -1,0 +1,17 @@
+sudo dhclient -r ens33
+sudo dhclient ens33
+
+NodeAgent1:
+
+1 - Received Public Key from MasterAgent
+2 - NodeAgent1 sent Public Key to MasterAgent	2024-08-26 13:04:38.642
+3 - Received Symmetric Key from MasterAgent
+
+MasterAgent:
+
+1 - MasterAgent sent Public Key
+2 - Received Symmetric Key from NodeAgent1
+3 - Received Public Key from NodeAgent1		2024-08-26 13:04:38.642
+4 - Symmetric Key sent to NodeAgent1
+
+When trying to retrieve sequence_number(which should be 2), in between another communication has happened, which resulted in increase in sequence_number. When send websocket request for the first communication(which is taking a long time to send websocket request), will retrieve sequenece_number as 3, but this communication should have been 2 (which got increased, due to a in-between quick communication, to 3)

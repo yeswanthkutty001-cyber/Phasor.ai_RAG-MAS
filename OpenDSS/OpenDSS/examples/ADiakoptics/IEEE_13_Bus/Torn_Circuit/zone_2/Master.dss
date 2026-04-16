@@ -1,0 +1,13 @@
+Clear
+New Circuit.Zone_2
+
+
+Redirect Vsource.dss
+Redirect LineCode.dss
+Redirect LoadShape.dss
+Redirect GrowthShape.dss
+Redirect TCC_Curve.dss
+Redirect Spectrum.dss
+Redirect Branches.dss
+Redirect Loads.dss
+Redirect Capacitors.dss

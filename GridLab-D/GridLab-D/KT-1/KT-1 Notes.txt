@@ -1,0 +1,62 @@
+Real Power  = Production RP - Consumption RP
+
+MasterAgent - NodeAgents - Send Coordinates - Edges - Identify Neighbours - (Public Key - Symmetric and Hmac Key - Value - Acknowledgement)
+
+Final Edges of the Directed Graph:
+Edge{from=5, to=2}
+Edge{from=4, to=1}
+Edge{from=1, to=3}
+Edge{from=3, to=2}
+Edge{from=3, to=5}
+Edge{from=1, to=4}
+Edge{from=2, to=1}
+
+MasterAgentID Neighbors: [2]
+NodeAgent2@192.168.211.1:1099/JADE received graph details and found neighbors: [1]
+NodeAgent4@192.168.211.1:1099/JADE received graph details and found neighbors: [1]
+NodeAgent3@192.168.211.1:1099/JADE received graph details and found neighbors: [2, 5]
+NodeAgent1@192.168.211.1:1099/JADE received graph details and found neighbors: [3, 4]
+
+{"sequence_number":1,"requestType":"Communication","message_type":"ENCRYPTION","receiver_bus_id":"NodeAgent1","message":"PUBLIC KEY: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAympYH+nlm6Yt0BiCjVfbH8fXih4PoQZWIcwz+6IiiVxAcFeEvztU/O3radiGuoCA0pbDx17umr29H4fYHgt1swphnrlVvkxdYQbTRi/7It2sa0yx9PjZwwMixZLrqVS7JZCRofWcKRwGwDrlWUGdOoj/mFLA7DWw0J5nfAAfPL3FMS0ffpUWobFDojoJBTd2uQK2h3l+jsVSyrwjfZ9uood9ZYr5A9bs8TQGxq+i0cQ72Of+Y+JxElF/QQ5eRuEfo4P2/v0Roe06elTeaDUXcKoP6wJXT5vSPOK1HCtG/AUE8Lp1Rszy/ScyWYmT/56SCsd0lumsBnBD2XjTkO0WqwIDAQAB","Source":"NodeAgent4","timestamp":"2024-11-15 11:30:31.784"}
+
+{"sequence_number":-1,"requestType":"Communication","message_type":"ENCRYPTION","receiver_bus_id":"NodeAgent3","message":"SYMMETRIC_AND_HMAC_KEYS: 1WXwx7nNEVEYV2d7o0KnRqTu7HsB65YZrkv5COSo72CnxenYmg3sVz9kVZaEvMpnh+NS824vwci2sCvTjgdEdCAPqrvf9eQ+FlfrBg313wuvS8XBe+bI+thf9cq1yl9iSk4LV/nSHrX5/4vyewh0X5gqz87hnAIr9vkg8PbG4h7en16x+S/UzCaBoqHL54ZfawBx85YsID/8h/my2QIpGJZlE2E4yQFmkBoDmJmAGkFo/nwikfmNoN4ZLOJCNnEGOrWoSgr6FWchkeOnQYt82mAsczXMsQ+s0bkRLKf1P/ghLETWPhtnVoIDjihJejPJ0NthU8SHOL38oACNG5RvGA==","Source":"NodeAgent2","timestamp":"2024-11-15 11:30:32.213"}
+
+{"sequence_number":17,"requestType":"Communication","message_type":"VALUE","receiver_bus_id":"MasterAgent","message":"VALUE: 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; PATH: []","Source":"NodeAgent3","timestamp":"2024-11-15 11:30:36.794"}
+
+Simulation Time: 0 hours, 0 minutes, 1 seconds
+========================================
+LOSS: 32 [2.2758721421196224, 2.2969874320783625, -250.0039022091166, -325.3403909779339, -150.66191407864466, -373.9285670532038, -167.65643708420012, -304.1853304531813, 9.721540627651848e-07, 2.333169788471423e-06, 5.81587701162789e-08, 1.744763012538897e-07, 4.641777413780801e-07, 1.1449717349023559e-06, 7.478537008864805e-07, 2.1367249137256293e-06, 5.144623537489678e-07, 1.4147714973660186e-06, 4.067712688993197e-07, 1.0434567375341431e-06, 0.00061158649934805, 1.0816631977220095, 0.6002450689950347, 0.04324954176088795, 0.4455129651803727, 0.032379660177088224, 239.99999974123256, 400.0000002202359, 199.99999984424252, 250.00000017357686, 124.9999997634253, 350.00000013162776]
+Capacitor Count: 0 0
+Reactor Count: 0 0
+Load Count: 3 3
+
+{"sequence_number":1,"acknowledgement":"2024-11-15 11:30:32.031","requestType":"Acknowledgement","message_type":"ENCRYPTION","receiver_bus_id":"NodeAgent4","message":"PUBLIC KEY: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAympYH+nlm6Yt0BiCjVfbH8fXih4PoQZWIcwz+6IiiVxAcFeEvztU/O3radiGuoCA0pbDx17umr29H4fYHgt1swphnrlVvkxdYQbTRi/7It2sa0yx9PjZwwMixZLrqVS7JZCRofWcKRwGwDrlWUGdOoj/mFLA7DWw0J5nfAAfPL3FMS0ffpUWobFDojoJBTd2uQK2h3l+jsVSyrwjfZ9uood9ZYr5A9bs8TQGxq+i0cQ72Of+Y+JxElF/QQ5eRuEfo4P2/v0Roe06elTeaDUXcKoP6wJXT5vSPOK1HCtG/AUE8Lp1Rszy/ScyWYmT/56SCsd0lumsBnBD2XjTkO0WqwIDAQAB","Source":"NodeAgent1","timestamp":"2024-11-15 11:30:31.784"}
+
+
+Communication: Insert Communication_logs - Updating Sequence_logs _out Seq. num
+
+Acknowledgement: Check Communication_logs - Updating _ack Seq. num
+
+{"requestType":"TriggerFault","FaultType":"Under-Frequency","FaultObject":"Bus1","Source":"MasterAgent","timestamp":"2024-11-16 11:18:49.112"}
+
+
+Request sent(NodeAgent1): {"ConnectedObjects":"Transformer.T1, Generator.Gen1, Circuit.Gen1","requestType":"Value","Source":"bus1"}
+
+Incoming Data(NodeAgent1): {"requestType": "Value", "bus_data": [{"bus_id": "bus1", "timestamp": "2024-11-16T00:00:10", "va_ang_deg": 0.000988215994700759, "va_mag_kv": 9.907424580633945, "vb_ang_deg": -119.99901178416526, "vb_mag_kv": 9.907424580852329, "vc_ang_deg": 120.00098819879798, "vc_mag_kv": 9.90742458047638}, {"bus_id": "bus1", "timestamp": "2024-11-16T00:00:11", "va_ang_deg": 0.0009339088546866967, "va_mag_kv": 9.907423558726702, "vb_ang_deg": -119.99906609130527, "vb_mag_kv": 9.907423558945075, "vc_ang_deg": 120.00093389165795, "vc_mag_kv": 9.907423558569128}], "connected_objects_data": {"Transformer.T1": [{"transformer_id": "t1", "timestamp": "2024-11-16T00:00:10", "kvar_output": 1.0816621806021431, "kw_output": 0.0006082759027049178, "wdg1_kva": 1000000.0, "wdg2_kva": 100000.0}, {"transformer_id": "t1", "timestamp": "2024-11-16T00:00:11", "kvar_output": 1.0816619888792047, "kw_output": 0.0006087292256124784, "wdg1_kva": 1000000.0, "wdg2_kva": 100000.0}], "Generator.Gen1": [{"generator_id": "gen1", "timestamp": "2024-11-16T00:00:10", "kva_rated": 500.0, "kvar_output": -325.3397324192452, "kw_output": -250.0212093098855, "power_factor": 0.6097107608496923}, {"generator_id": "gen1", "timestamp": "2024-11-16T00:00:11", "kva_rated": 500.0, "kvar_output": -325.34110061032254, "kw_output": -250.0117624162516, "power_factor": 0.6097107608496923}]}}
+
+New Fault.SLG-A bus1=BUs1.1.0.0 phases=1 ontime=10 r=0.001 temporary=yes
+
+fault trigger: UI Trigger - Ubuntu - TriggerFault - TriggerLine - Simulation - Fault Values 
+
+Fault Resolve: HMI - NogeAgent - Ubuntu - ResolveFault - Simulation - Nominal Values
+
+SLG: MyBus.1
+DLG: MyBus.1.2
+LL: MyBus.1 	MyBus.2
+LLL: MyBus.1.2 	MyBus.3
+
+dss.Text.Command(command) 
+
+Sent grid resolve info: {"requestType": "StabilizeGrid", "timestamp": "2024-11-16 11:19:23.658", "balanceGrid": true, "unstabilityCause": "Under-Frequency", "source": "S-ZMA"}
+
+{"requestType":"ResolveFault","FaultType":"Under-Frequency","source":"MasterAgent","timestamp":"2024-11-16 11:19:23.658"}

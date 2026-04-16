@@ -1,0 +1,12 @@
+Hour=0, Sec=0.02, ControlIter=1, Element=Fault.slgf_z1, Action=**APPLIED**
+Hour=0, Sec=0.12, ControlIter=1, Element=Fault.llf_z1, Action=**APPLIED**
+Hour=0, Sec=0.13, ControlIter=2, Element=Fault.llf_z1, Action=**CLEARED**
+Hour=0, Sec=0.22, ControlIter=1, Element=Fault.3pf_z1, Action=**APPLIED**
+Hour=0, Sec=0.23, ControlIter=2, Element=Fault.3pf_z1, Action=**CLEARED**
+Hour=0, Sec=0.52, ControlIter=1, Element=Fault.slgf_z2, Action=**APPLIED**
+Hour=0, Sec=0.55, ControlIter=2, Element=Fault.slgf_z2, Action=**CLEARED**
+Hour=0, Sec=0.62, ControlIter=1, Element=Fault.llf_z2, Action=**APPLIED**
+Hour=0, Sec=0.65, ControlIter=2, Element=Fault.llf_z2, Action=**CLEARED**
+Hour=0, Sec=0.72, ControlIter=1, Element=Fault.3pf_z2, Action=**APPLIED**
+Hour=0, Sec=0.75, ControlIter=2, Element=Fault.3pf_z2, Action=**CLEARED**
+Hour=0, Sec=1, ControlIter=1, Element=Fault.perm, Action=**APPLIED**

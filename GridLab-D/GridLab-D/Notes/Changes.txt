@@ -1,0 +1,5 @@
+Wired connection
+Decentralized logic in PDC
+GPS failure
+HSR, PRP
+Current imoementation

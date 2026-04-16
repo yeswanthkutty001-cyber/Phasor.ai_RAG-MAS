@@ -1,0 +1,12 @@
+6 - Voltage(Instantaneous)
+6 - Current(Instantaneous)
+6 - Sequence Voltage
+6 - Sequence Current
+2 - Frequency, ROCOF
+6 - Power
+1 - Temperature
+3 - Impedance
+
+Note: 	1.Sample from different circuits, different segments from same circuits
+	2.Multiple Faults Simultaneously
+

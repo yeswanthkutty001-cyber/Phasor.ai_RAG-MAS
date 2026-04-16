@@ -1,0 +1,150 @@
+Generators can be connected to any single phase or 3-phase nodes on a network. Some generators such as diesel generators can be directly connected to the network. Renewables resources such as wind and solar must be connected through meters. Some renewables, such as solar panels, must also be connected through inverters.
+
+
+object waterheater {
+  name waterheater_12;
+  water_demand waterdemand1*random.normal(1,.2);
+  location INSIDE;
+  parent house13;
+};
+object inverter {
+  name inv_house_13;
+  phases BS;
+  inverter_type FOUR_QUADRANT;
+  power_factor 1;
+  use_multipoint_efficiency TRUE;
+  inverter_manufacturer XANTREX;
+  maximum_dc_power 6500;
+  four_quadrant_control_mode CONSTANT_PF;
+  generator_status ONLINE;
+  rated_power 6.5 kW;
+  inverter_efficiency 0.90;
+  parent solar_house_13;
+};
+object solar {
+  name sol_inv_house_13;
+  generator_mode SUPPLY_DRIVEN;
+  generator_status ONLINE;
+  panel_type SINGLE_CRYSTAL_SILICON;
+  orientation FIXED_AXIS;
+  rated_power 5.5 kW;
+  parent inv_house_13;
+};
+object capacitor {
+  nominal_voltage 2401.7771;
+  switchC CLOSED;
+  switchB CLOSED;
+  switchA CLOSED;
+  dwell_time 0.0;
+  time_delay 0.0;
+  control_level INDIVIDUAL;
+  capacitor_C 0.300 MVAr;
+  capacitor_B 0.300 MVAr;
+  capacitor_A 0.300 MVAr;
+  voltage_set_low 1950.0;
+  voltage_set_high 2500.0;
+  control VOLT;
+  phases_connected ABCN;
+  pt_phase ABCN;
+  name CAP1;
+  phases ABCN;
+  parent node:675;
+};
+object underground_line {
+  length 500;
+  name 692-675;
+  phases ABC;
+  configuration line_configuration:606;
+  to node:675;
+  from node:692;
+};
+
+object regulator {
+  phases ABCN;
+  name R1-12-47-1_reg_1;
+  configuration feeder_reg_cfg;
+  to R1-12-47-1_meter_21;
+  from R1-12-47-1_node_617;
+}
+
+object switch {
+  status CLOSED;
+  phases ABCN;
+  name R1-12-47-1_switch_9;
+  to R1-12-47-1_node_612;
+  from R1-12-47-1_node_613;
+};
+object fuse {
+  status CLOSED;
+  current_limit 50000;
+  to R1-12-47-1_node_604;
+  from R1-12-47-1_node_594;
+  phases AN;
+  name R1-12-47-1_fuse_2;
+};
+object diesel_dg {
+  Governor_type DEGOV1;
+  Exciter_type SEXS;
+  power_out_C 500000.0+400000.0j;
+  power_out_B 500000.0+400000.0j;
+  power_out_A 500000.0+400000.0j;
+  rotor_speed_convergence ${rotor_convergence};
+  Gen_type DYN_SYNCHRONOUS;
+  flags DELTAMODE;
+  Rated_V 15000.0;
+  name Gen_Bus_2;
+  parent BUS_2;
+};
+
+
+outage last gasp
+
+currently most utilities work by manual searching of fault(customer phone calls)--> to develop an communication website for users to report their electricity status.
+load balancing, voltage control, intimation to nearby substation to perform corrective measures, aiml integration, distributed energy resources(DES, household solar), periodic maintenance algorithms programs 
+
+
+
+pmu, synchrophasor data with gps, time-synchronized  
+Digital fault recorder (DFR), Digital protective relay (DPR) and circuit breaker monitor (CBM)
+IEEE standard for synchronophasors for power system (1344-1995) or PC37.118 is used.
+Typhoon HIL toolchain, C37. 118 protocol
+Normal operation VS Operation during fault
+GUI monitoring for PDC status along with main HMI
+islanding operations
+redundant pathways communication
+openPDC, Wireshark, Hercules
+IP multicast, MLPS, 
+
+
+1 pmu(3 voltage measurement channels, 3 current measurement channels), 3phase-4wire system(3CTs, 3PTs), 3phase-3wire system(3CTs, 2sPTs)
+
+PMU power: substation auxiliary power, battery, ups, solar, wind, hybrid, diesel generators, EMS to control
+
+PMU communication: cellular(4G, 5G, LTE)(high speed, reliable, requires cellular network, costly, latency, urban areas), satellite(global coverage, reliable, costly, latency, weather sensitivity, remote areas),mesh(reliable, scalable, costly, complex, redundancy locations), RF(low latency, interference, line of sight, local), WiFi(high data rates, cheap, less range, interference)
+
+Latency: Timestamping, Buffer storage in PMUs, Interpolation, redundancy pathways, distance latency calculation with test messages and GPS
+
+Delay Restoration: Time correction feedaback, IEEE 1588 PTP(master, boundary, transparent clocks)(sub-microsecond level), periodic synchronisation(with security)
+
+Configuration File: FTP, SFTP, HTTPS(no support in IEEE C37.118, interoperability, security, handle config operations independently)
+
+Error Handling: configuration validation, CRC checksum, field length verification(bytes verification), error logs, possible recovery(retransmission)
+
+Diff. Sampling rate: upsampling/downsampling, interpolation
+
+Verification: data format detection(header inspection, parsing), measurement validation(consistency, range, sanity checks)(missing data, outlier detection), Communication(checksum, seq. no., timestamp consistency), error logging   
+
+Memory Overflow: any nearby PDCs(primary PDCs offline), alert to system/personnel , memory planning, data purging, redundant pathways to offload data.
+
+PMU/PDC shutdown: over the network restart, analyse error logs, performance metrics, redundant mechanisms in case of failure
+UDP=user datagram protocol
+Quic= Quick udp internet connection
+
+ip multicast, wireless network communication, udp
+redundancy, TCP lost connection, reset over the network
+architecture
+
+
+
+PMU(assign static ip) - ethernet(cat5e/6)/fiber - switch - port - PDC
+EMULAB Software

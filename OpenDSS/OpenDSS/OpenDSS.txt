@@ -1,0 +1,16 @@
+ Documentation https://opendss.epri.com/opendss_documentation.html
+
+State Estimation
+Transient Harmonics Analysis
+Load Flow Analysis
+Fault Generation and Analysis 
+
+CIM Network File
+FLISR
+Controls
+COM, DirectDLL
+A-Diakoptics(Amplicity, AllocationFactor, Loadshapes)
+C#, Python(Early and Late Binding)
+PV System(XY Curve, Battery)
+Relay(Distance, Current)
+Faults(SLG, DLG, LL, LLL, Open)

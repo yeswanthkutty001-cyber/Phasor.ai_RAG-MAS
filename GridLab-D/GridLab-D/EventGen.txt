@@ -1,0 +1,204 @@
+Nodes:
+
+load838b
+node799
+node781
+node702
+node702b
+node703
+node703b
+node704
+node704b
+node705
+node706
+node707
+node708
+node708b
+node709
+node710
+node711
+load834
+load830a
+node775
+trip_node
+
+Transmission Lines:
+
+from load801;
+	 to node702;
+
+from node702;
+	 to node705;
+
+from node702b;
+	 to load813;
+
+from node702;
+	 to node703;
+
+from node703b;
+	 to load827;
+
+from node703;
+	 to load830;
+
+from node704;
+	 to load814;
+
+from node704b;
+	 to load820;
+
+from node705;
+	 to load812;
+
+from node706;
+	 to load825;
+
+from node707;
+	 to load824;
+
+from node707;
+	 to load822;
+
+from node708b;
+	 to load833;
+
+from node708;
+	 to load832;
+
+from node709;
+	 to load831;
+
+from node709;
+	 to node708;
+
+from node710;
+	 to load835;
+
+from node710;
+	 to load836;
+
+from node711;
+	 to load841;
+
+from node711;
+	 to load840;
+
+from load813;
+	 to node704;
+
+from load814;
+	 to load818;
+
+from load820;
+	 to node707;
+
+from load820;
+	 to node706;
+
+from load827;
+	 to load844;
+
+from load830a;
+	 to node709;
+
+from load833;
+	 to load834;
+
+from load834;
+	 to load837;
+
+from load834b;
+	 to node710;
+
+from load837;
+	 to load838;
+
+from load838b;
+	 to node711;
+
+from load844;
+	 to load828;
+
+from load844;
+	 to load829;
+
+from node781;
+	 to load801;
+
+Sectionalizer:
+
+from node708;
+	to node708b;
+
+from node704;
+	to node704b;
+
+from load838;
+	to load838b;
+
+from trip_node;
+	to trip_load_node;
+
+Meter:
+
+load801(load801a)
+load812(load812a)
+load813(load813a)
+load814(load814a)
+load818(load818a)
+load820(load820a)
+load822(load822a)
+load824(load824a)
+load825(load825a)
+load827(load827a)
+load828(load828a)
+load829(load829a)
+load830(load830a)
+load831(load831a)
+load832(load832a)
+load833(load833a)
+load834(load834a)
+load835(load835a)
+load836(load836a)
+load837(load837a)
+load838(load838a)
+load840(load840a)
+load841(load841a)
+load842(load842a)
+load844(load844a)
+
+Switch:
+
+from load834;
+	to load834b;
+
+Recloser:
+
+from load830;
+	to load830a;
+
+from node702;
+	to node702b;
+
+Transformer:
+
+from node709;
+	to node775;
+
+from node711;
+     to trip_node;
+
+Regulator:
+
+from node799;
+	 to node781;
+
+Fuse:
+
+from node703;
+	to node703b;
+
+Triplex Line Meter:
+
+trip_load_node

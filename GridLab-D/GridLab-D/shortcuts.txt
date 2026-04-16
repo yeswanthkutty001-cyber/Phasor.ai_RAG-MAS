@@ -1,0 +1,6 @@
+GitHub Token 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
+ 
+https://docs.gridlabd.us/
+
+sudo dhclient -r ens33
+sudo dhclient ens33

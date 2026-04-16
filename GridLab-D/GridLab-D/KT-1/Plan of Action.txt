@@ -1,0 +1,3 @@
+Logical Detection of Fault, UI Graphs & Visualization
+
+Constraints of WebSocket, VM, Left out Features

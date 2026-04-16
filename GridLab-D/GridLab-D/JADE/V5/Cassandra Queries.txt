@@ -1,0 +1,115 @@
+CREATE KEYSPACE i9 
+WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 3};
+
+
+CREATE TABLE i9.line_data (
+    line_id text,
+    timestamp timestamp,
+    ia_ang_deg double,
+    ia_mag_a double,
+    ib_ang_deg double,
+    ib_mag_a double,
+    ic_ang_deg double,
+    ic_mag_a double,
+    neg_seq_kv double,
+    pos_seq_kv double,
+    zero_seq_kv double,
+    PRIMARY KEY (line_id, timestamp)
+);
+
+
+CREATE TABLE i9.bus_data (
+    bus_id text,
+    timestamp timestamp,
+    va_ang_deg double,
+    va_mag_kv double,
+    vb_ang_deg double,
+    vb_mag_kv double,
+    vc_ang_deg double,
+    vc_mag_kv double,
+    PRIMARY KEY (bus_id, timestamp)
+);
+
+
+CREATE TABLE i9.circuit_data (
+    circuit_name text,
+    timestamp timestamp,
+    freq_hz double,
+    reac_pow_kvar double,
+    real_pow_kw double,
+    PRIMARY KEY (circuit_name, timestamp)
+);
+
+
+CREATE TABLE i9.generator_data (
+    generator_id text,
+    timestamp timestamp,
+    kva_rated double,
+    kvar_output double,
+    kw_output double,
+    power_factor double,
+    PRIMARY KEY (generator_id, timestamp)
+);
+
+
+CREATE TABLE i9.transformer_data (
+    transformer_id text,
+    timestamp timestamp,
+    kvar_output double,
+    kw_output double,
+    wdg1_kva double,
+    wdg2_kva double,
+    PRIMARY KEY (transformer_id, timestamp)
+);
+
+CREATE TABLE i9.load_data (
+    load_id text,
+    timestamp timestamp,
+    kv_rated double,
+    kvar_output double,
+    kvar_rated double,
+    kw_output double,
+    kw_rated double,
+    PRIMARY KEY (load_id, timestamp)
+);
+
+CREATE TABLE i9.capacitor_data (
+    capacitor_id text,
+    timestamp timestamp,
+    kvar_output double,
+    kvar_rated double,
+    kw_output double,
+    PRIMARY KEY (capacitor_id, timestamp)
+)
+
+CREATE TABLE i9.reactor_data (
+    reactor_id text,
+    timestamp timestamp,
+    kvar_output double,
+    kvar_rated double,
+    kw_output double,
+    PRIMARY KEY (reactor_id, timestamp)
+);
+
+CREATE TABLE i9.misc_data (
+    misc_id text,
+    timestamp timestamp,
+    kv_rated double,
+    kvar_output double,
+    kvar_rated double,
+    kw_output double,
+    kw_rated double,
+    PRIMARY KEY (misc_id, timestamp)
+);
+
+CREATE TABLE i9.communication_logs (
+    sender_bus_id text,
+    receiver_bus_id text,
+    timestamp timestamp,
+    acknowledgement text,
+    message text,
+    message_type text,
+    sequence_number int,
+    PRIMARY KEY ((sender_bus_id, receiver_bus_id), timestamp)
+);
+

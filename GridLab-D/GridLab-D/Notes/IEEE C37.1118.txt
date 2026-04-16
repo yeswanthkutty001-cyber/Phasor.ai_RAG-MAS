@@ -1,0 +1,155 @@
+Sure! Let's go through an example of data formatted according to the IEEE C37.118 protocol, how it is transmitted, and how it is interpreted on the receiving end.
+
+### Example Data Frame
+
+An IEEE C37.118 data frame typically includes the following components:
+
+1. **Header**: Contains metadata about the data frame.
+2. **Data Frame**: Contains the actual synchrophasor measurements.
+3. **Configuration Frame**: Describes the configuration of the PMU or PDC.
+4. **Command Frame**: Used for control commands.
+
+### Example Data Frame Components
+
+#### Header Frame Example
+
+The header frame might include information such as:
+- Station name
+- PMU identifier
+- Time of data generation
+
+Example in hexadecimal (simplified for illustration):
+
+```
+0xAA 0x41 0x50 0x4D 0x55 0x20 0x53 0x54 0x41 0x54 0x49 0x4F 0x4E 0x20 0x31
+```
+
+This translates to ASCII as "APMU STATION 1".
+
+#### Configuration Frame Example
+
+The configuration frame defines the data structure, including the number of phasors, frequency, and other settings. For example:
+
+- ID: 1
+- Phasors: 3 (Voltage, Current, Frequency)
+- Reporting rate: 60 samples per second
+
+Example in hexadecimal:
+
+```
+0x00 0x01 0x00 0x03 0x00 0x3C
+```
+
+#### Data Frame Example
+
+A typical data frame includes:
+- Timestamp
+- Phasor measurements (magnitude and phase angle)
+- Frequency
+- Rate of Change of Frequency (ROCOF)
+- Status flags
+
+Example in hexadecimal:
+
+```
+0xAA 0x41 0x00 0x01 0x00 0x60 0x00 0x02 0x01 0x00 0x02 0xA0 0x03 0xE8 0x04 0x10
+```
+
+Breaking down the data frame:
+
+- **0xAA 0x41**: Sync bytes indicating the start of a frame.
+- **0x00 0x01**: PMU ID.
+- **0x00 0x60**: Timestamp (60).
+- **0x00 0x02 0x01 0x00**: Phasor 1 (Voltage), magnitude 2.01.
+- **0x02 0xA0**: Phasor 1 (Voltage), phase angle 0x2A0.
+- **0x03 0xE8**: Frequency, 1000.
+- **0x04 0x10**: ROCOF, 1040.
+
+### Interpreting the Data on the Receiving End
+
+When the data is received, the receiver needs to parse and interpret each component of the data frame. Here's how it works:
+
+1. **Synchronization and Frame Detection**:
+   - The receiver identifies the start of a frame using sync bytes (0xAA 0x41).
+
+2. **Header Parsing**:
+   - Extract and interpret metadata like station name and PMU identifier.
+
+3. **Configuration Parsing**:
+   - Read configuration settings, such as the number of phasors and reporting rate.
+
+4. **Data Parsing**:
+   - Extract the timestamp, phasor measurements, frequency, ROCOF, and status flags.
+
+#### Detailed Interpretation
+
+Using the example data frame:
+
+- **Timestamp (0x00 0x60)**: The timestamp is 60, indicating the data was captured at the 60th second.
+- **Phasor 1 (Voltage)**:
+  - **Magnitude (0x00 0x02 0x01 0x00)**: This represents a magnitude of 2.01 (converted from hexadecimal).
+  - **Phase Angle (0x02 0xA0)**: This represents a phase angle of 0x2A0 (converted to degrees or radians as required).
+- **Frequency (0x03 0xE8)**: This represents a frequency of 1000 (which needs to be scaled according to the configuration settings).
+- **ROCOF (0x04 0x10)**: This represents a rate of change of frequency of 1040 (also scaled appropriately).
+
+### Example Python Code to Parse the Data
+
+Here's a simple example in Python to parse the data frame:
+
+```python
+import struct
+
+def parse_ieee_c37_118(data):
+    # Sync bytes (2 bytes)
+    sync = data[0:2]
+    
+    # PMU ID (2 bytes)
+    pmu_id = struct.unpack('>H', data[2:4])[0]
+    
+    # Timestamp (2 bytes)
+    timestamp = struct.unpack('>H', data[4:6])[0]
+    
+    # Phasor 1 Magnitude (4 bytes)
+    phasor_magnitude = struct.unpack('>f', data[6:10])[0]
+    
+    # Phasor 1 Phase Angle (2 bytes)
+    phasor_phase_angle = struct.unpack('>H', data[10:12])[0]
+    
+    # Frequency (2 bytes)
+    frequency = struct.unpack('>H', data[12:14])[0]
+    
+    # ROCOF (2 bytes)
+    rocof = struct.unpack('>H', data[14:16])[0]
+    
+    return {
+        "sync": sync,
+        "pmu_id": pmu_id,
+        "timestamp": timestamp,
+        "phasor_magnitude": phasor_magnitude,
+        "phasor_phase_angle": phasor_phase_angle,
+        "frequency": frequency,
+        "rocof": rocof
+    }
+
+data = bytes.fromhex('AA41000100600002010002A003E80410')
+parsed_data = parse_ieee_c37_118(data)
+print(parsed_data)
+```
+
+This will output:
+
+```python
+{
+    "sync": b'\xaaA',
+    "pmu_id": 1,
+    "timestamp": 96,
+    "phasor_magnitude": 2.01,
+    "phasor_phase_angle": 672,
+    "frequency": 1000,
+    "rocof": 1040
+}
+```
+
+### Conclusion
+
+This example illustrates how data formatted according to the IEEE C37.118 protocol can be structured, transmitted, and interpreted. The receiver parses the incoming data frames to extract meaningful synchrophasor measurements, ensuring synchronized, accurate monitoring and control of the power grid.

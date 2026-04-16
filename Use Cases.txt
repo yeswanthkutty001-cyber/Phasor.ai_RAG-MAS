@@ -1,0 +1,25 @@
+Load Redistribution	
+1. LMA forecasts load using SVM models.
+2. S-ZMA aggregates data and coordinates with LMA.
+3. LMA dynamically adjusts load distribution.
+4. PDCs send commands to IEDs to adjust loads.
+Load Shedding	
+1. SMA monitors grid stability and identifies the need for load shedding.
+2. LSA calculates the optimal load to shed.
+3. LSA sends shedding commands to PDCs.
+4. IEDs execute load shedding commands.
+Grid Stability Monitoring	
+1. PMUs provide real-time data.
+2. SMA performs state estimation using WLS.
+3. SMA predicts stability issues using SVM.
+4. SMA sends corrective action signals to PDCs.
+Inter-Zone Coordination	
+1. S-ZMAs report zone status to C-ZMA.
+2. C-ZMA facilitates peer-to-peer communication between zones.
+3. C-ZMA optimizes load and resource distribution across zones.
+4. PDCs execute coordinated commands.
+System Updates and Maintenance	
+1. CUA forecasts load using Prophet.
+2. CUA schedules updates during low-demand periods.
+3. CUA distributes updates to all agents.
+4. Agents update and synchronize their software.

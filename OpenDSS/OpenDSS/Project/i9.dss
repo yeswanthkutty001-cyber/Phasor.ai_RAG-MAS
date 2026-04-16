@@ -1,0 +1,55 @@
+Clear
+
+// Define the circuit with the first generator source (Bus 1)
+New Circuit.Gen1 Bus1=Bus1 BasekV=16.5 pu=1.04 Angle=0 Frequency=50 Phases=3 MVAsc3=36.61 MVAsc1=10.64 x1r1=4 x0r0=3
+
+// Define the second generator (Bus 2)
+New Vsource.Gen2 Bus1=Bus2 BasekV=18.0 pu=1.0 Angle=-0 X1=0.8958 X0=1.0e99 frequency=50
+
+// Define the third generator (Bus 3) using a voltage source
+New Vsource.Gen3 Bus1=Bus3 BasekV=13.8 pu=1.0 Angle=0 X1=1.3125 X0=1.0e99 frequency=50
+
+Set DefaultBaseFrequency=50
+
+New LineCode.Line4_5 r1=0.0005 x1=0.0012 r0=0.0005 x0=0.0012 c1=0 c0=0 units=mi
+New LineCode.Line4_6 r1=0.0005 x1=0.0015 r0=0.00010 x0=0.0012 c1=0 c0=0 units=mi
+New LineCode.Line5_7 r1=0.0015 x1=0.0037 r0=0.0015 x0=0.0037 c1=0 c0=0 units=mi
+New LineCode.Line6_9 r1=0.0007 x1=0.0020 r0=0.0007 x0=0.0020 c1=0 c0=0 units=mi
+New LineCode.Line7_8 r1=0.0004 x1=0.0011 r0=0.0004 x0=0.0011 c1=0 c0=0 units=mi
+New LineCode.Line8_9 r1=0.0023 x1=0.0059 r0=0.0023 x0=0.0059 c1=0 c0=0 units=mi
+
+New Line.Line4_5 Bus1=Bus4 Bus2=Bus5 LineCode=Line4_5 Len=1.0 Units=mi
+New Line.Line4_6 Bus1=Bus4 Bus2=Bus6 LineCode=Line4_6 Len=1.0 Units=mi
+New Line.Line5_7 Bus1=Bus5 Bus2=Bus7 LineCode=Line5_7 Len=1.0 Units=mi
+New Line.Line6_9 Bus1=Bus6 Bus2=Bus9 LineCode=Line6_9 Len=1.0 Units=mi
+New Line.Line7_8 Bus1=Bus7 Bus2=Bus8 LineCode=Line7_8 Len=1.0 Units=mi
+New Line.Line8_9 Bus1=Bus8 Bus2=Bus9 LineCode=Line8_9 Len=1.0 Units=mi
+
+// Define Transformer 1
+New Transformer.T1 Phases=3 Windings=2 Buses=[Bus1, Bus4] kvs=[16.5, 230] kvas=[1000, 1000] XHL=0.0281
+
+// Define Transformer 2
+New Transformer.T2 Phases=3 Windings=2 Buses=[Bus2, Bus7] kvs=[18.0, 230] kvas=[1000, 1000] XHL=0.0281
+
+// Define Transformer 3
+New Transformer.T3 Phases=3 Windings=2 Buses=[Bus3, Bus9] kvs=[13.8, 230] kvas=[1000, 1000] XHL=0.0281
+
+// Define a basic load shape with hourly values
+New LoadShape.BasicLoadShape npts=24 interval=1 mult=[1.0 0.8 0.7 0.6 0.5 0.4 0.3 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.3 1.2 1.1 1.0]
+
+// Define the load at Bus 5
+New Load.Load5 Bus1=Bus5 Phases=3 Conn=wye kV=230 kW=125000 kvar=50000
+~ Daily=BasicLoadShape
+
+// Define the load at Bus 6
+New Load.Load6 Bus1=Bus6 Phases=3 Conn=wye kV=230 kW=90000 kvar=30000
+~ Daily=BasicLoadShape
+
+// Define the load at Bus 8
+New Load.Load8 Bus1=Bus8 Phases=3 Conn=wye kV=230 kW=100000 kvar=35000
+~ Daily=BasicLoadShape
+
+CalcVoltageBases
+
+// Set simulation mode and solve for daily load profile
+Set mode=dynamic stepsize=0.01

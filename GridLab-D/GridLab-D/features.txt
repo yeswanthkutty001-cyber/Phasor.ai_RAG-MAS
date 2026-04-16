@@ -1,0 +1,29 @@
+multiple input formats possible
+multiple output formats possible(Json)
+Multiple Instances possible(Id no)
+Daemon Services
+AWS, Docker, Git support
+kml output file 
+loadshape
+matlab integration
+remote operation using server
+stream(realtime)
+python models(begin macro, events, python_solver)
+REST API
+run Apps(java python gnuplot r)
+weather data(tmy3)
+html, folium
+extern c/c++
+influx db, PowerWorld
+AutoStart gui
+complex output format
+enter_realtime, realtime_metric
+timezone locale
+residential, office, industrial, advanced loads, pqload, substation, transformer, vfd, pypower load, pypower relay, scada
+enable_mesh_fault_current, fault impedence, ground impedence, line capacitance
+message flags, voltage control, violation, warnings
+market price, billdump, currdump, impedencedump, ductbank, emissions, fuse, link, load/tracker, motor, reclosers, sectionalizer, switch/coordinator, eventgen, house fuse, resilience/impact
+
+
+
+backfeeding, lay setting, distance relay, impedence relay, substation grading, islanding scheme, current differential
